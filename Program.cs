@@ -44,17 +44,23 @@ namespace actividad_10__05
 
                         break;
                     case 2:
-                        Console.WriteLine("ingrese el usuario que desea ver contrasena");
-                        usuario = Console.ReadLine();
-                        if (validar.ContainsKey(usuario))
-                        {                           
-                            Console.WriteLine("el " + usuario + " su contrasena es:" + validar[usuario]);
-                        }
-                        else
+                        bool val=false;
+                        while (val != true)
                         {
-                            Console.WriteLine("usuario no existente");
-                        }
 
+
+                            Console.WriteLine("ingrese el usuario que desea ver contrasena");
+                            usuario = Console.ReadLine();
+                            if (validar.ContainsKey(usuario))
+                            {
+                                Console.WriteLine("el " + usuario + " su contrasena es:" + validar[usuario]);
+                                val = true;
+                            }
+                            else
+                            {
+                                Console.WriteLine("usuario no existente");
+                            }
+                        }
                             break;
                     default:
                         Console.WriteLine("ingrese valor valido");
