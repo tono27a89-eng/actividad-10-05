@@ -29,29 +29,33 @@ namespace actividad_10__05
 
 
                         Console.WriteLine($"Ingrese usuario");
-                        nombre = Console.ReadLine();
-                        if (estudiantes.ContainsKey(nombre))
+                        usuario = Console.ReadLine();
+                        if (validar.ContainsKey(usuario))
                         {
-                            Console.WriteLine("nombre ya ingresado ingrese otro");
-
-
+                            Console.WriteLine("usuario ya existen");
                         }
                         else
                         {
-                            Console.WriteLine("ingrese notas:");
-                            double.TryParse(Console.ReadLine(), out notas);
-                            estudiantes.Add(nombre, notas);
+                            Console.WriteLine("ingrese contrasena:");
+                            contra= Console.ReadLine();
+                            validar .Add(usuario,contra);
 
                         }
 
                         break;
                     case 2:
-                        Console.WriteLine("ingrese el nombre que desea ver notas");
-                        nombre = Console.ReadLine();
-                        Console.WriteLine("la nota de " + nombre + " es:" + estudiantes[nombre]);
+                        Console.WriteLine("ingrese el usuario que desea ver contrasena");
+                        usuario = Console.ReadLine();
+                        if (validar.ContainsKey(usuario))
+                        {                           
+                            Console.WriteLine("el " + usuario + " su contrasena es:" + validar[usuario]);
+                        }
+                        else
+                        {
+                            Console.WriteLine("usuario no existente");
+                        }
 
-
-                        break;
+                            break;
                     default:
                         Console.WriteLine("ingrese valor valido");
                         break;
